@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body {
+      margin: 0;
+      width: 220px;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: #0a1f16;
+      color: #d6f5e3;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid #1d5c38;
+    }
+    header img {
+      width: 36px;
+      height: 36px;
+    }
+    h1 {
+      font-size: 14px;
+      margin: 0;
+      color: #39d353;
+    }
+    main {
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .switch {
+      position: relative;
+      width: 46px;
+      height: 24px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #14352a;
+      border: 1px solid #1d5c38;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 2px;
+      top: 2px;
+      border-radius: 50%;
+      background: #9fd8b8;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .switch input:checked + .slider {
+      background: #1d9b46;
+      border-color: #39d353;
+    }
+    .switch input:checked + .slider::before {
+      transform: translateX(22px);
+      background: #eafff2;
+    }
+    footer {
+      padding: 0 14px 12px;
+      font-size: 11px;
+      color: #6fae8c;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="../assets/cat.svg" alt="Cat logo" />
+    <h1>Scratching Post Zil</h1>
+  </header>
+  <main>
+    <label for="toggle">Dark green theme</label>
+    <span class="switch">
+      <input type="checkbox" id="toggle" checked />
+      <span class="slider"></span>
+    </span>
+  </main>
+  <footer>Applies to scratch.mit.edu</footer>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "manifest_version": 2,
+  "name": "Scratching Post Zil",
+  "version": "1.0.0",
+  "description": "Dark green theme for Scratch with an animated cat logo. Meow in the dark.",
+  "homepage_url": "https://github.com/zilozil/Scratching-Post_Zil",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "scratching-post-zil@zilozil.github.io",
+      "strict_min_version": "91.0"
+    }
+  },
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  },
+  "permissions": ["storage"],
+  "browser_action": {
+    "default_title": "Scratching Post Zil",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://scratch.mit.edu/*"],
+      "js": ["content.js"],
+      "css": ["theme.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": ["assets/*.svg"]
+}

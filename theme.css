@@ -1,0 +1,211 @@
+/* Scratching Post Zil — dark green theme for scratch.mit.edu
+   Everything is gated on html[data-spz="on"] so the popup can toggle it. */
+
+html[data-spz="on"] {
+  color-scheme: dark;
+}
+
+html[data-spz="on"] body {
+  background: #071410;
+  color: #d6f5e3;
+}
+
+/* ---------- green tint effect ---------- */
+html[data-spz="on"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(43, 211, 95, 0.06), transparent 65%),
+    linear-gradient(rgba(20, 120, 65, 0.05), rgba(20, 120, 65, 0.05));
+  mix-blend-mode: screen;
+}
+
+html[data-spz="on"] ::selection {
+  background: rgba(57, 211, 83, 0.35);
+  color: #eafff2;
+}
+
+html[data-spz="on"] ::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+html[data-spz="on"] ::-webkit-scrollbar-track {
+  background: #0a1f16;
+}
+html[data-spz="on"] ::-webkit-scrollbar-thumb {
+  background: #1d5c38;
+  border-radius: 6px;
+  border: 2px solid #0a1f16;
+}
+html[data-spz="on"] ::-webkit-scrollbar-thumb:hover {
+  background: #2bd35f;
+}
+
+/* ---------- navigation bar ---------- */
+html[data-spz="on"] #navigation,
+html[data-spz="on"] #navigation .inner,
+html[data-spz="on"] #navigation .dropdown,
+html[data-spz="on"] .navbar,
+html[data-spz="on"] .navbar > .inner {
+  background: #0a1f16;
+  border-color: #1d5c38;
+}
+
+html[data-spz="on"] #navigation .link > a,
+html[data-spz="on"] #navigation .inner > ul > li > a,
+html[data-spz="on"] .navbar .link > a {
+  color: #d6f5e3;
+}
+
+html[data-spz="on"] #navigation .link > a:hover,
+html[data-spz="on"] #navigation .inner > ul > li > a:hover,
+html[data-spz="on"] .navbar .link > a:hover {
+  color: #39d353;
+  text-shadow: 0 0 8px rgba(57, 211, 83, 0.6);
+}
+
+html[data-spz="on"] #navigation .logo a img,
+html[data-spz="on"] #footer .logo img,
+html[data-spz="on"] img.spz-cat {
+  visibility: visible;
+}
+
+/* ---------- account nav + dropdowns ---------- */
+html[data-spz="on"] .account-nav,
+html[data-spz="on"] .account-nav .user-info,
+html[data-spz="on"] .account-nav .dropdown,
+html[data-spz="on"] #navigation .dropdown,
+html[data-spz="on"] .select select,
+html[data-spz="on"] .select {
+  background: #0f2b1f;
+  color: #d6f5e3;
+  border-color: #1d5c38;
+}
+
+/* ---------- boxes, cards, panels ---------- */
+html[data-spz="on"] .box,
+html[data-spz="on"] .box .box-header,
+html[data-spz="on"] .box .box-content,
+html[data-spz="on"] .panel,
+html[data-spz="on"] .card,
+html[data-spz="on"] .owl-carousel,
+html[data-spz="on"] .news,
+html[data-spz="on"] #view,
+html[data-spz="on"] main,
+html[data-spz="on"] section,
+html[data-spz="on"] .modal-overlay,
+html[data-spz="on"] .modal-content,
+html[data-spz="on"] .stage-wrapper,
+html[data-spz="on"] .preview .project-notes,
+html[data-spz="on"] .tabs,
+html[data-spz="on"] .tabs li,
+html[data-spz="on"] form,
+html[data-spz="on"] .well {
+  background-color: #0b1a13;
+  border-color: #1d5c38;
+  color: #d6f5e3;
+}
+
+html[data-spz="on"] .box .box-header,
+html[data-spz="on"] .tabs li.active {
+  background: #0f2b1f;
+  color: #39d353;
+}
+
+html[data-spz="on"] .thumbnail .thumbnail-info,
+html[data-spz="on"] .thumbnail .thumbnail-creator,
+html[data-spz="on"] .studio-project-thumb .studio-project-title {
+  background: transparent;
+  color: #c9ecda;
+}
+
+/* ---------- typography ---------- */
+html[data-spz="on"] h1,
+html[data-spz="on"] h2,
+html[data-spz="on"] h3,
+html[data-spz="on"] h4,
+html[data-spz="on"] p,
+html[data-spz="on"] span,
+html[data-spz="on"] label,
+html[data-spz="on"] input,
+html[data-spz="on"] textarea,
+html[data-spz="on"] button,
+html[data-spz="on"] .title,
+html[data-spz="on"] .username {
+  color: inherit;
+}
+
+html[data-spz="on"] h1,
+html[data-spz="on"] h2,
+html[data-spz="on"] h3 {
+  text-shadow: 0 0 14px rgba(43, 211, 95, 0.25);
+}
+
+html[data-spz="on"] a,
+html[data-spz="on"] .news li p a {
+  color: #39d353;
+}
+html[data-spz="on"] a:hover {
+  color: #6bf58d;
+  text-decoration-color: #39d353;
+}
+
+/* ---------- inputs ---------- */
+html[data-spz="on"] input,
+html[data-spz="on"] textarea,
+html[data-spz="on"] select {
+  background: #0a1f16;
+  border: 1px solid #1d5c38;
+  color: #d6f5e3;
+}
+html[data-spz="on"] input:focus,
+html[data-spz="on"] textarea:focus,
+html[data-spz="on"] select:focus {
+  border-color: #39d353;
+  box-shadow: 0 0 0 2px rgba(57, 211, 83, 0.25);
+  outline: none;
+}
+
+/* ---------- buttons ---------- */
+html[data-spz="on"] .button,
+html[data-spz="on"] button,
+html[data-spz="on"] input[type="submit"] {
+  background: #0f2b1f;
+  border: 1px solid #2bd35f;
+  color: #39d353;
+  transition: box-shadow 0.15s ease, background 0.15s ease;
+}
+html[data-spz="on"] .button:hover,
+html[data-spz="on"] button:hover,
+html[data-spz="on"] input[type="submit"]:hover {
+  background: #14402a;
+  color: #a4f5bd;
+  box-shadow: 0 0 10px rgba(43, 211, 95, 0.45);
+}
+html[data-spz="on"] .button.white,
+html[data-spz="on"] .button.green,
+html[data-spz="on"] #navigation .button {
+  background: linear-gradient(180deg, #2bd35f, #1d9b46);
+  border-color: #39d353;
+  color: #04170d;
+  font-weight: 700;
+}
+html[data-spz="on"] .button.white:hover,
+html[data-spz="on"] .button.green:hover {
+  box-shadow: 0 0 14px rgba(43, 211, 95, 0.6);
+}
+
+/* ---------- footer ---------- */
+html[data-spz="on"] #footer,
+html[data-spz="on"] #footer .inner,
+html[data-spz="on"] #footer .lists {
+  background: #050f0b;
+  border-top: 1px solid #1d5c38;
+  color: #9fd8b8;
+}
+html[data-spz="on"] #footer h4 {
+  color: #39d353;
+}

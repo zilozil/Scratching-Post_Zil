@@ -1,0 +1,76 @@
+"use strict";
+
+const CAT_URL = browser.runtime.getURL("assets/cat.svg");
+const STATE_KEY = "enabled";
+
+function applyState(enabled) {
+  document.documentElement.dataset.spz = enabled ? "on" : "off";
+}
+
+function swapLogo(img) {
+  if (img.classList.contains("spz-cat")) return;
+  if (!img.dataset.spzOriginal) {
+    img.dataset.spzOriginal = img.getAttribute("src") || "";
+  }
+  img.src = CAT_URL;
+  img.classList.add("spz-cat");
+}
+
+function restoreLogo(img) {
+  if (!img.classList.contains("spz-cat")) return;
+  if (img.dataset.spzOriginal) {
+    img.src = img.dataset.spzOriginal;
+  }
+  img.classList.remove("spz-cat");
+}
+
+function swapAllLogos() {
+  const candidates = new Set();
+
+  document.querySelectorAll(
+    '#navigation .logo img, #footer .logo img, a.logo img, img[src*="logo"], .navbar_logo img'
+  ).forEach((img) => candidates.add(img));
+
+  candidates.forEach(swapLogo);
+}
+
+function observePage() {
+  const observer = new MutationObserver(() => {
+    if (document.documentElement.dataset.spz === "on") {
+      swapAllLogos();
+    }
+  });
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+}
+
+function init() {
+  browser.storage.local.get(STATE_KEY).then((result) => {
+    const enabled = result[STATE_KEY] !== false;
+    applyState(enabled);
+    if (enabled) swapAllLogos();
+  }).catch(() => {
+    applyState(true);
+    swapAllLogos();
+  });
+
+  browser.storage.onChanged.addListener((changes, area) => {
+    if (area !== "local" || !(STATE_KEY in changes)) return;
+    const enabled = changes[STATE_KEY].newValue !== false;
+    applyState(enabled);
+    if (enabled) {
+      swapAllLogos();
+    } else {
+      document.querySelectorAll("img.spz-cat").forEach(restoreLogo);
+    }
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", swapAllLogos);
+  } else {
+    swapAllLogos();
+  }
+
+  observePage();
+}
+
+init();

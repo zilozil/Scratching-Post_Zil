@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- tail: swishing -->
+  <path d="M72 80 Q94 76 90 52" fill="none" stroke="#2bd35f" stroke-width="7" stroke-linecap="round">
+    <animateTransform attributeName="transform" type="rotate"
+      values="0 72 80; -16 72 80; 0 72 80; 10 72 80; 0 72 80"
+      keyTimes="0; 0.3; 0.55; 0.8; 1" dur="2.4s" repeatCount="indefinite"/>
+  </path>
+  <!-- body -->
+  <ellipse cx="50" cy="78" rx="27" ry="17" fill="#0f2b1f" stroke="#2bd35f" stroke-width="3"/>
+  <!-- ears -->
+  <path d="M31 36 L25 10 L48 24 Z" fill="#0f2b1f" stroke="#2bd35f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M69 36 L75 10 L52 24 Z" fill="#0f2b1f" stroke="#2bd35f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M33 30 L30 17 L42 25 Z" fill="#39d353"/>
+  <path d="M67 30 L70 17 L58 25 Z" fill="#39d353"/>
+  <!-- head -->
+  <circle cx="50" cy="44" r="25" fill="#0f2b1f" stroke="#2bd35f" stroke-width="3"/>
+  <!-- eyes: blinking -->
+  <ellipse cx="40" cy="42" rx="5" ry="7" fill="#39d353">
+    <animate attributeName="ry" values="7;7;0.7;7;7" keyTimes="0;0.42;0.46;0.5;1" dur="3.4s" repeatCount="indefinite"/>
+  </ellipse>
+  <ellipse cx="60" cy="42" rx="5" ry="7" fill="#39d353">
+    <animate attributeName="ry" values="7;7;0.7;7;7" keyTimes="0;0.42;0.46;0.5;1" dur="3.4s" repeatCount="indefinite"/>
+  </ellipse>
+  <circle cx="41.5" cy="43" r="1.4" fill="#04170d"/>
+  <circle cx="61.5" cy="43" r="1.4" fill="#04170d"/>
+  <!-- nose and mouth -->
+  <path d="M46.5 51 L53.5 51 L50 55 Z" fill="#39d353"/>
+  <path d="M50 55 Q46 60 42 56.5 M50 55 Q54 60 58 56.5" fill="none" stroke="#2bd35f" stroke-width="2" stroke-linecap="round"/>
+  <!-- whiskers -->
+  <g stroke="#2bd35f" stroke-width="1.6" stroke-linecap="round" opacity="0.85">
+    <path d="M28 48 L14 45"/>
+    <path d="M28 53 L15 55"/>
+    <path d="M72 48 L86 45"/>
+    <path d="M72 53 L85 55"/>
+  </g>
+  <!-- faint glow pulse -->
+  <circle cx="50" cy="60" r="38" fill="none" stroke="#39d353" stroke-width="1" opacity="0.15">
+    <animate attributeName="r" values="36;40;36" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.22;0.05;0.22" dur="3s" repeatCount="indefinite"/>
+  </circle>
+</svg>
