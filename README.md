@@ -8,6 +8,7 @@ A Firefox extension that reskins [Scratch](https://scratch.mit.edu) in dark gree
 - **Green effect** — green accents everywhere: glowing links and buttons, green selection color, green scrollbars, and a subtle green tint overlay across the page.
 - **Animated cat logo** — every Scratch logo is swapped for an animated SVG cat (blinking eyes, swishing tail, pulsing glow).
 - **Popup toggle** — the toolbar button opens a switch to turn the theme on/off per browser; logos restore to the originals when off.
+- **Editor aware** — on `/projects/editor` the scratch-gui chrome (menu bar, panels, tabs, workspace background) is themed separately and the stage, blocks, and their text keep their native colors so projects render exactly as intended.
 
 ## Install (temporary, for testing)
 

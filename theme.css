@@ -1,5 +1,7 @@
 /* Scratching Post Zil — dark green theme for scratch.mit.edu
-   Everything is gated on html[data-spz="on"] so the popup can toggle it. */
+   All rules are gated on html[data-spz="on"] (popup toggle).
+   Generic site rules are additionally excluded from the editor,
+   which gets its own scratch-gui specific theme. */
 
 html[data-spz="on"] {
   color-scheme: dark;
@@ -10,8 +12,8 @@ html[data-spz="on"] body {
   color: #d6f5e3;
 }
 
-/* ---------- green tint effect ---------- */
-html[data-spz="on"] body::after {
+/* ---------- green tint effect (site pages only) ---------- */
+html[data-spz="on"]:not([data-spz-editor="1"]) body::after {
   content: "";
   position: fixed;
   inset: 0;
@@ -44,168 +46,239 @@ html[data-spz="on"] ::-webkit-scrollbar-thumb:hover {
   background: #2bd35f;
 }
 
+/* ==========================================================
+   Scratch website (everything except /projects/editor)
+   ========================================================== */
+
 /* ---------- navigation bar ---------- */
-html[data-spz="on"] #navigation,
-html[data-spz="on"] #navigation .inner,
-html[data-spz="on"] #navigation .dropdown,
-html[data-spz="on"] .navbar,
-html[data-spz="on"] .navbar > .inner {
+html[data-spz="on"]:not([data-spz-editor="1"]) #navigation,
+html[data-spz="on"]:not([data-spz-editor="1"]) #navigation .inner,
+html[data-spz="on"]:not([data-spz-editor="1"]) #navigation .dropdown,
+html[data-spz="on"]:not([data-spz-editor="1"]) .navbar,
+html[data-spz="on"]:not([data-spz-editor="1"]) .navbar > .inner {
   background: #0a1f16;
   border-color: #1d5c38;
 }
 
-html[data-spz="on"] #navigation .link > a,
-html[data-spz="on"] #navigation .inner > ul > li > a,
-html[data-spz="on"] .navbar .link > a {
+html[data-spz="on"]:not([data-spz-editor="1"]) #navigation .link > a,
+html[data-spz="on"]:not([data-spz-editor="1"]) #navigation .inner > ul > li > a,
+html[data-spz="on"]:not([data-spz-editor="1"]) .navbar .link > a {
   color: #d6f5e3;
 }
 
-html[data-spz="on"] #navigation .link > a:hover,
-html[data-spz="on"] #navigation .inner > ul > li > a:hover,
-html[data-spz="on"] .navbar .link > a:hover {
+html[data-spz="on"]:not([data-spz-editor="1"]) #navigation .link > a:hover,
+html[data-spz="on"]:not([data-spz-editor="1"]) #navigation .inner > ul > li > a:hover,
+html[data-spz="on"]:not([data-spz-editor="1"]) .navbar .link > a:hover {
   color: #39d353;
   text-shadow: 0 0 8px rgba(57, 211, 83, 0.6);
 }
 
-html[data-spz="on"] #navigation .logo a img,
-html[data-spz="on"] #footer .logo img,
-html[data-spz="on"] img.spz-cat {
-  visibility: visible;
-}
-
 /* ---------- account nav + dropdowns ---------- */
-html[data-spz="on"] .account-nav,
-html[data-spz="on"] .account-nav .user-info,
-html[data-spz="on"] .account-nav .dropdown,
-html[data-spz="on"] #navigation .dropdown,
-html[data-spz="on"] .select select,
-html[data-spz="on"] .select {
+html[data-spz="on"]:not([data-spz-editor="1"]) .account-nav,
+html[data-spz="on"]:not([data-spz-editor="1"]) .account-nav .user-info,
+html[data-spz="on"]:not([data-spz-editor="1"]) .account-nav .dropdown,
+html[data-spz="on"]:not([data-spz-editor="1"]) #navigation .dropdown,
+html[data-spz="on"]:not([data-spz-editor="1"]) .select select,
+html[data-spz="on"]:not([data-spz-editor="1"]) .select {
   background: #0f2b1f;
   color: #d6f5e3;
   border-color: #1d5c38;
 }
 
 /* ---------- boxes, cards, panels ---------- */
-html[data-spz="on"] .box,
-html[data-spz="on"] .box .box-header,
-html[data-spz="on"] .box .box-content,
-html[data-spz="on"] .panel,
-html[data-spz="on"] .card,
-html[data-spz="on"] .owl-carousel,
-html[data-spz="on"] .news,
-html[data-spz="on"] #view,
-html[data-spz="on"] main,
-html[data-spz="on"] section,
-html[data-spz="on"] .modal-overlay,
-html[data-spz="on"] .modal-content,
-html[data-spz="on"] .stage-wrapper,
-html[data-spz="on"] .preview .project-notes,
-html[data-spz="on"] .tabs,
-html[data-spz="on"] .tabs li,
-html[data-spz="on"] form,
-html[data-spz="on"] .well {
+html[data-spz="on"]:not([data-spz-editor="1"]) .box,
+html[data-spz="on"]:not([data-spz-editor="1"]) .box .box-header,
+html[data-spz="on"]:not([data-spz-editor="1"]) .box .box-content,
+html[data-spz="on"]:not([data-spz-editor="1"]) .panel,
+html[data-spz="on"]:not([data-spz-editor="1"]) .card,
+html[data-spz="on"]:not([data-spz-editor="1"]) .owl-carousel,
+html[data-spz="on"]:not([data-spz-editor="1"]) .news,
+html[data-spz="on"]:not([data-spz-editor="1"]) #view,
+html[data-spz="on"]:not([data-spz-editor="1"]) main,
+html[data-spz="on"]:not([data-spz-editor="1"]) .modal-overlay,
+html[data-spz="on"]:not([data-spz-editor="1"]) .modal-content,
+html[data-spz="on"]:not([data-spz-editor="1"]) .preview .project-notes,
+html[data-spz="on"]:not([data-spz-editor="1"]) .tabs,
+html[data-spz="on"]:not([data-spz-editor="1"]) .tabs li,
+html[data-spz="on"]:not([data-spz-editor="1"]) .well {
   background-color: #0b1a13;
   border-color: #1d5c38;
   color: #d6f5e3;
 }
 
-html[data-spz="on"] .box .box-header,
-html[data-spz="on"] .tabs li.active {
+html[data-spz="on"]:not([data-spz-editor="1"]) .box .box-header,
+html[data-spz="on"]:not([data-spz-editor="1"]) .tabs li.active {
   background: #0f2b1f;
   color: #39d353;
 }
 
-html[data-spz="on"] .thumbnail .thumbnail-info,
-html[data-spz="on"] .thumbnail .thumbnail-creator,
-html[data-spz="on"] .studio-project-thumb .studio-project-title {
+html[data-spz="on"]:not([data-spz-editor="1"]) .thumbnail .thumbnail-info,
+html[data-spz="on"]:not([data-spz-editor="1"]) .thumbnail .thumbnail-creator,
+html[data-spz="on"]:not([data-spz-editor="1"]) .studio-project-thumb .studio-project-title {
   background: transparent;
   color: #c9ecda;
 }
 
-/* ---------- typography ---------- */
-html[data-spz="on"] h1,
-html[data-spz="on"] h2,
-html[data-spz="on"] h3,
-html[data-spz="on"] h4,
-html[data-spz="on"] p,
-html[data-spz="on"] span,
-html[data-spz="on"] label,
-html[data-spz="on"] input,
-html[data-spz="on"] textarea,
-html[data-spz="on"] button,
-html[data-spz="on"] .title,
-html[data-spz="on"] .username {
-  color: inherit;
-}
-
-html[data-spz="on"] h1,
-html[data-spz="on"] h2,
-html[data-spz="on"] h3 {
+/* ---------- headings ---------- */
+html[data-spz="on"]:not([data-spz-editor="1"]) h1,
+html[data-spz="on"]:not([data-spz-editor="1"]) h2,
+html[data-spz="on"]:not([data-spz-editor="1"]) h3 {
   text-shadow: 0 0 14px rgba(43, 211, 95, 0.25);
 }
 
-html[data-spz="on"] a,
-html[data-spz="on"] .news li p a {
+/* ---------- links ---------- */
+html[data-spz="on"]:not([data-spz-editor="1"]) a {
   color: #39d353;
 }
-html[data-spz="on"] a:hover {
+html[data-spz="on"]:not([data-spz-editor="1"]) a:hover {
   color: #6bf58d;
   text-decoration-color: #39d353;
 }
 
 /* ---------- inputs ---------- */
-html[data-spz="on"] input,
-html[data-spz="on"] textarea,
-html[data-spz="on"] select {
+html[data-spz="on"]:not([data-spz-editor="1"]) input,
+html[data-spz="on"]:not([data-spz-editor="1"]) textarea,
+html[data-spz="on"]:not([data-spz-editor="1"]) select {
   background: #0a1f16;
   border: 1px solid #1d5c38;
   color: #d6f5e3;
 }
-html[data-spz="on"] input:focus,
-html[data-spz="on"] textarea:focus,
-html[data-spz="on"] select:focus {
+html[data-spz="on"]:not([data-spz-editor="1"]) input:focus,
+html[data-spz="on"]:not([data-spz-editor="1"]) textarea:focus,
+html[data-spz="on"]:not([data-spz-editor="1"]) select:focus {
   border-color: #39d353;
   box-shadow: 0 0 0 2px rgba(57, 211, 83, 0.25);
   outline: none;
 }
 
 /* ---------- buttons ---------- */
-html[data-spz="on"] .button,
-html[data-spz="on"] button,
-html[data-spz="on"] input[type="submit"] {
+html[data-spz="on"]:not([data-spz-editor="1"]) .button,
+html[data-spz="on"]:not([data-spz-editor="1"]) input[type="submit"] {
   background: #0f2b1f;
   border: 1px solid #2bd35f;
   color: #39d353;
   transition: box-shadow 0.15s ease, background 0.15s ease;
 }
-html[data-spz="on"] .button:hover,
-html[data-spz="on"] button:hover,
-html[data-spz="on"] input[type="submit"]:hover {
+html[data-spz="on"]:not([data-spz-editor="1"]) .button:hover,
+html[data-spz="on"]:not([data-spz-editor="1"]) input[type="submit"]:hover {
   background: #14402a;
   color: #a4f5bd;
   box-shadow: 0 0 10px rgba(43, 211, 95, 0.45);
 }
-html[data-spz="on"] .button.white,
-html[data-spz="on"] .button.green,
-html[data-spz="on"] #navigation .button {
+html[data-spz="on"]:not([data-spz-editor="1"]) .button.white,
+html[data-spz="on"]:not([data-spz-editor="1"]) .button.green,
+html[data-spz="on"]:not([data-spz-editor="1"]) #navigation .button {
   background: linear-gradient(180deg, #2bd35f, #1d9b46);
   border-color: #39d353;
   color: #04170d;
   font-weight: 700;
 }
-html[data-spz="on"] .button.white:hover,
-html[data-spz="on"] .button.green:hover {
+html[data-spz="on"]:not([data-spz-editor="1"]) .button.white:hover,
+html[data-spz="on"]:not([data-spz-editor="1"]) .button.green:hover {
   box-shadow: 0 0 14px rgba(43, 211, 95, 0.6);
 }
 
 /* ---------- footer ---------- */
-html[data-spz="on"] #footer,
-html[data-spz="on"] #footer .inner,
-html[data-spz="on"] #footer .lists {
+html[data-spz="on"]:not([data-spz-editor="1"]) #footer,
+html[data-spz="on"]:not([data-spz-editor="1"]) #footer .inner,
+html[data-spz="on"]:not([data-spz-editor="1"]) #footer .lists {
   background: #050f0b;
   border-top: 1px solid #1d5c38;
   color: #9fd8b8;
 }
-html[data-spz="on"] #footer h4 {
+html[data-spz="on"]:not([data-spz-editor="1"]) #footer h4 {
   color: #39d353;
+}
+
+/* ==========================================================
+   Editor (/projects/editor) — scratch-gui chrome only.
+   The stage, the blocks themselves, and their text keep their
+   native colors so projects render exactly as intended.
+   ========================================================== */
+
+html[data-spz="on"][data-spz-editor="1"] body {
+  background: #0b1a13;
+}
+
+/* ---------- menu bar ---------- */
+html[data-spz="on"][data-spz-editor="1"] [class*="menu-bar_menu-bar"],
+html[data-spz="on"][data-spz-editor="1"] [class*="menu-bar_menu-bar-item"],
+html[data-spz="on"][data-spz-editor="1"] [class*="menu-bar_hoverable"],
+html[data-spz="on"][data-spz-editor="1"] [class*="menu-bar_file-group"] {
+  background: #0a1f16;
+  color: #d6f5e3;
+}
+html[data-spz="on"][data-spz-editor="1"] [class*="menu-bar_menu-bar-item"]:hover,
+html[data-spz="on"][data-spz-editor="1"] [class*="menu-bar_hoverable"]:hover {
+  background: #14402a;
+}
+
+/* ---------- outer frame ---------- */
+html[data-spz="on"][data-spz-editor="1"] [class*="gui_gui"],
+html[data-spz="on"][data-spz-editor="1"] [class*="project-container_project-container"],
+html[data-spz="on"][data-spz-editor="1"] [class*="stage-wrapper_stage-wrapper"] {
+  background: #0b1a13;
+}
+
+/* ---------- sprite / stage / asset panels ---------- */
+html[data-spz="on"][data-spz-editor="1"] [class*="sprite-selector_sprite-selector"],
+html[data-spz="on"][data-spz-editor="1"] [class*="asset-panel_wrapper"],
+html[data-spz="on"][data-spz-editor="1"] [class*="asset-panel_detail-area"] {
+  background: #0b1a13;
+}
+html[data-spz="on"][data-spz-editor="1"] [class*="sprite-selector-item_sprite-selector-item"],
+html[data-spz="on"][data-spz-editor="1"] [class*="stage-selector_stage-selector"] {
+  background: #0f2b1f;
+  border-color: #1d5c38;
+  color: #d6f5e3;
+}
+html[data-spz="on"][data-spz-editor="1"] [class*="sprite-selector-item_sprite-name"],
+html[data-spz="on"][data-spz-editor="1"] [class*="stage-selector_header-title"] {
+  color: #d6f5e3;
+}
+
+/* ---------- tabs (Code / Costumes / Sounds) ---------- */
+html[data-spz="on"][data-spz-editor="1"] [class*="tabs_tabs"],
+html[data-spz="on"][data-spz-editor="1"] [class*="tab_tab"] {
+  background: #0a1f16;
+  color: #c9ecda;
+}
+html[data-spz="on"][data-spz-editor="1"] [class*="tab_tab-is-active"] {
+  background: #14402a;
+  color: #39d353;
+}
+
+/* ---------- workspace + palette backgrounds ---------- */
+html[data-spz="on"][data-spz-editor="1"] .blocklySvg {
+  background-color: #0e1f17 !important;
+}
+html[data-spz="on"][data-spz-editor="1"] .blocklyFlyoutBackground {
+  fill: #0b1a13 !important;
+}
+html[data-spz="on"][data-spz-editor="1"] [class*="blocks_category"],
+html[data-spz="on"][data-spz-editor="1"] [class*="blocks_category-item"] {
+  color: #d6f5e3;
+}
+
+/* ---------- context menus, dropdowns, modals ---------- */
+html[data-spz="on"][data-spz-editor="1"] [class*="context-menu_context-menu"],
+html[data-spz="on"][data-spz-editor="1"] [class*="dropdown_dropdown"] {
+  background: #0f2b1f;
+  border: 1px solid #1d5c38;
+  color: #d6f5e3;
+}
+html[data-spz="on"][data-spz-editor="1"] [class*="modal_modal-overlay"] {
+  background: rgba(4, 16, 10, 0.85);
+}
+html[data-spz="on"][data-spz-editor="1"] [class*="modal_modal-content"],
+html[data-spz="on"][data-spz-editor="1"] [class*="card_card"] {
+  background: #0b1a13;
+  color: #d6f5e3;
+}
+
+/* ---------- inputs ---------- */
+html[data-spz="on"][data-spz-editor="1"] [class*="input_input-form"] {
+  background: #0a1f16;
+  border: 1px solid #1d5c38;
+  color: #d6f5e3;
 }

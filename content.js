@@ -2,9 +2,14 @@
 
 const CAT_URL = browser.runtime.getURL("assets/cat.svg");
 const STATE_KEY = "enabled";
+const EDITOR_PATH = /\/projects\/editor|^\/editor(\/|$)/;
 
 function applyState(enabled) {
   document.documentElement.dataset.spz = enabled ? "on" : "off";
+}
+
+function updateEditorFlag() {
+  document.documentElement.dataset.spzEditor = EDITOR_PATH.test(location.pathname) ? "1" : "0";
 }
 
 function swapLogo(img) {
@@ -28,7 +33,7 @@ function swapAllLogos() {
   const candidates = new Set();
 
   document.querySelectorAll(
-    '#navigation .logo img, #footer .logo img, a.logo img, img[src*="logo"], .navbar_logo img'
+    '#navigation .logo img, #footer .logo img, a.logo img, img[src*="logo"], .navbar_logo img, img[class*="scratch-logo"]'
   ).forEach((img) => candidates.add(img));
 
   candidates.forEach(swapLogo);
@@ -44,6 +49,9 @@ function observePage() {
 }
 
 function init() {
+  updateEditorFlag();
+  window.addEventListener("popstate", updateEditorFlag);
+
   browser.storage.local.get(STATE_KEY).then((result) => {
     const enabled = result[STATE_KEY] !== false;
     applyState(enabled);
