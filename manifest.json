@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Scratching Post Zil",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Dark green theme for Scratch with an animated cat logo. Meow in the dark.",
   "homepage_url": "https://github.com/zilozil/Scratching-Post_Zil",
   "browser_specific_settings": {
